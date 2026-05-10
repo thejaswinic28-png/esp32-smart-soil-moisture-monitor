@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Thejaswini c",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 15.6,
+      "left": -293.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 176.75,
+      "left": -249.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 80.75,
+      "left": -249.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 111.6,
+      "left": -293.8,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 65.9, "left": -134.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v-105.6", "h95.2" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v19.2", "h105.6" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v-67.2", "h95.6" ] ],
+    [ "led1:A", "r2:1", "green", [ "v28.8", "h19.2" ] ],
+    [ "r2:2", "esp:25", "green", [ "v19.2", "h190.8" ] ],
+    [ "r1:2", "esp:26", "green", [ "v-67.2", "h190.8" ] ],
+    [ "led2:A", "r1:1", "green", [ "v28.8", "h19.2" ] ],
+    [ "led1:C", "esp:GND.2", "green", [ "v-76.8", "h374.8" ] ],
+    [ "esp:GND.3", "led2:C", "black", [ "h43.24", "v144", "h0", "v9.6", "h-9.6" ] ]
+  ],
+  "dependencies": {}
+}
